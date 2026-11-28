@@ -1,13 +1,21 @@
 # Music Project (DS2023)
 
 ## Setup
-Requires [uv](https://docs.astral.sh/uv/). From this folder:
+This project runs on Linux (on Windows, use WSL) with [uv](https://docs.astral.sh/uv/).
+Don't use a separate `python -m venv`, conda env or Windows Python. From this folder:
 
 ```
 uv sync
 ```
 
-This creates `.venv/` with everything listed in `pyproject.toml`.
+This creates `.venv/` with the Python version in `.python-version` and everything listed
+in `pyproject.toml` (including `ipykernel` for the notebooks). Add packages with
+`uv add <package>`, not `pip install`, so `pyproject.toml` and `uv.lock` stay in sync.
+
+Run git from WSL too. `.gitattributes` keeps line endings as LF, so files don't show as
+changed just because they were opened on Windows.
+
+**Verify:** `uv run python -c "import pandas, duckdb, ipykernel; print('ok')"` prints `ok`.
 
 ## Add release dates (recommended): `release_join.py`
 ```
@@ -65,6 +73,7 @@ personal apps and rate-limits hard (one lockout lasted ~23 hours), so this is on
 for small samples.
 
 ## Notebook
-Open `musicViz.ipynb` in VS Code and choose the `.venv` Python interpreter as the kernel
-(top right of the notebook, "Select Kernel"). To check it works, run a cell with
+Open VS Code from WSL (`code .` in this folder) and open a notebook. Choose the
+`.venv/bin/python` interpreter as the kernel (top right of the notebook, "Select Kernel").
+`.vscode/settings.json` already makes it the default. To check it works, run a cell with
 `import pandas as pd; pd.read_csv("largeSpotify.csv").shape`.

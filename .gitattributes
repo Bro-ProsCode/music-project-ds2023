@@ -1,0 +1,2 @@
+# Keep LF line endings for everyone (Windows git would otherwise check out CRLF)
+* text=auto eol=lf
