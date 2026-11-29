@@ -12,6 +12,7 @@ dependencies = [
     "seaborn>=0.13.2",
     "tqdm>=4.70.1",
     "voila>=0.5.13",
+    "wordcloud>=1.9.6",
 ]
 
 [dependency-groups]
